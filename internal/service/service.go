@@ -319,10 +319,10 @@ func (s *Service) AcceptTask(taskID string) (*domain.PatrolTask, error) {
 		if err := task.CanTransitionTo(domain.StatusAccepted); err != nil {
 			return err
 		}
-		task.Status = domain.StatusAccepted
 		if task.Coverage < s.minCoverage {
 			return fmt.Errorf("%w: coverage %.2f%% < %.2f%%", domain.ErrLowCoverage, task.Coverage, s.minCoverage)
 		}
+		task.Status = domain.StatusAccepted
 		now := time.Now()
 		task.AcceptedAt = &now
 		task.Version++
